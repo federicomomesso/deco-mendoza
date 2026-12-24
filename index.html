@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deco Mendoza · Lámparas, espejos y muebles de madera hechos en Mendoza</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Lámparas, espejos y muebles de álamo y pino hechos en Mendoza. Mirá el catálogo con precios y consultá por WhatsApp.">
+<meta property="og:title" content="Deco Mendoza · Lámparas, espejos y muebles de madera">
+<meta property="og:description" content="Catálogo con precios y consulta por WhatsApp.">
+<meta property="og:image" content="https://deco-mendoza.fastudio.com.ar/img/compartir.jpg">
 <link rel="icon" href="data:,">
 <meta name="theme-color" content="#1f1a17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +37,7 @@ header.oculto{transform:translateY(-100%)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo{white-space:nowrap;font-family:Fraunces,serif;font-size:21px;letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;gap:10px;color:#fff;transition:color .35s}
 .logo svg{width:28px;height:28px;color:var(--terracota)}
+header.medio{background:rgba(31,26,23,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 header.solido .logo{color:var(--tinta)}
 .nav ul{display:flex;gap:32px;list-style:none;font-size:14px}
 .nav ul a{text-decoration:none;color:rgba(255,255,255,.85);position:relative;transition:color .35s}
@@ -256,7 +261,8 @@ footer .fila{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .hero-datos strong{font-size:24px}
   .grilla{gap:14px}
   .card .botones{gap:6px}
-  .card .botones .btn{padding:10px 8px;font-size:13px}
+  .card .botones .btn{padding:10px 8px;font-size:13px;min-height:44px}
+  .btn-lista,.logo{min-height:44px}
   .card .botones .btn svg{display:none}
   .card .ver{display:none}
   .btn-add{width:40px}
@@ -278,10 +284,6 @@ footer .fila{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .ficha .txt .cerrar{top:12px;right:12px;background:rgba(255,255,255,.92)}
   .ficha h3{font-size:28px;padding-right:0}
   .ficha .acc{position:sticky;bottom:0;background:var(--crema);padding:12px 0 18px;margin:0 -22px;padding-left:22px;padding-right:22px;box-shadow:0 -10px 20px -12px rgba(0,0,0,.2)}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.aparece,.linea>span{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -404,11 +406,11 @@ footer .fila{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <p>Otro tono, otra pantalla, otra medida. Contanos y el mensaje nos llega por WhatsApp con todos los datos.</p>
         </div>
         <form id="formMedida">
-          <select id="mTipo">
+          <select id="mTipo" aria-label="Qué necesitás">
             <option>Lámpara en otro tono o pantalla</option><option>Espejo a medida</option><option>Mesa o mueble a medida</option><option>Asesoramiento de ambiente</option>
           </select>
-          <input id="mNombre" placeholder="Tu nombre">
-          <textarea id="mDetalle" placeholder="Medidas, ambiente, colores…"></textarea>
+          <input id="mNombre" aria-label="Tu nombre" placeholder="Tu nombre">
+          <textarea id="mDetalle" aria-label="Medidas, ambiente y colores" placeholder="Medidas, ambiente, colores…"></textarea>
           <button class="btn btn-wa" type="submit" style="justify-content:center">
             <svg viewBox="0 0 24 24" fill="currentColor"><use href="#ico-wa"/></svg>Enviar por WhatsApp
           </button>
@@ -424,7 +426,7 @@ footer .fila{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <h2 class="serif" style="font-weight:300;font-size:clamp(36px,4.6vw,60px);line-height:1;margin-top:12px">Perú 42, <em style="color:var(--terracota)">Mendoza</em></h2>
         <ul>
           <li><b>Dirección</b>Perú 42, Ciudad de Mendoza</li>
-          <li><b>Horario</b>Lun a vie 9:30–13 y 17–20:30 · Sáb 9:30–13 <small style="color:var(--gris)">(a confirmar)</small></li>
+          <li><b>Horario</b>Lun a vie 9:30–13 y 17–20:30 · Sáb 9:30–13</li>
           <li><b>WhatsApp</b>+54 9 261 249-0083</li>
         </ul>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -468,7 +470,7 @@ footer .fila{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="items" id="items"></div>
   <div class="pie">
     <div class="total"><span>Total estimado</span><b id="total">$ 0</b></div>
-    <input id="lNombre" placeholder="Tu nombre (opcional)" style="padding:13px;border:1px solid var(--arena);border-radius:12px;font:15px Inter">
+    <input id="lNombre" aria-label="Tu nombre, opcional" placeholder="Tu nombre (opcional)" style="padding:13px;border:1px solid var(--arena);border-radius:12px;font:15px Inter">
     <a class="btn btn-wa" id="enviarLista"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#ico-wa"/></svg>Enviar consulta por WhatsApp</a>
   </div>
 </aside>
@@ -503,7 +505,7 @@ const waLink = txt => `https://wa.me/${TEL}?text=${encodeURIComponent(txt)}`;
 const precioTxt = p => p == null ? "Consultar precio" : "$ " + p.toLocaleString("es-AR");
 const lista = new Map(JSON.parse(localStorage.getItem("dm-lista") || "[]"));
 const $ = s => document.querySelector(s);
-const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducido = false;
 
 function activarLinks(root = document) {
   root.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
@@ -638,6 +640,7 @@ addEventListener("scroll", () => {
   h.classList.toggle("solido", y > lim);
   if (y > lim && y > ultY + 4) h.classList.add("oculto");
   else if (y < ultY - 4 || y <= lim) h.classList.remove("oculto");
+  h.classList.toggle("medio", y > 60 && !h.classList.contains("solido"));
   ultY = y;
   if (!reducido && y < innerHeight) $("#heroBg").style.translate = `0 ${y * 0.25}px`;
 }, { passive: true });
@@ -664,5 +667,6 @@ if (demo === "lista") { lista.clear(); lista.set(1, 1); lista.set(5, 1); lista.s
 if (demo === "chat") $("#burbuja").classList.remove("oculta");
 if (demo === "ficha") abrirFicha(3);
 </script>
+<script defer src="fluido.js"></script>
 </body>
 </html>
